@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'>
+<title>For Philakahle — Cosmic Coffee</title>
+<style>
+
+:root{--space:#060914;--nebulaA:#7a5cff;--nebulaB:#ff7bd5;--aurora:#00e5ff;--silver:#e7ecff;--soft:#c9d6ff;--glow:0 0 12px rgba(199,219,255,.32),0 0 26px rgba(122,92,255,.22)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--space);color:var(--silver);overflow:hidden;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:-10%;z-index:-2;filter:blur(36px);background:radial-gradient(60% 50% at 80% 20%, rgba(122,92,255,.28), transparent 60%),radial-gradient(50% 50% at 20% 70%, rgba(255,123,213,.25), transparent 55%),radial-gradient(40% 40% at 50% 50%, rgba(0,229,255,.18), transparent 60%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(-2%,2%,0)}100%{transform:translate3d(2%,-2%,0)}}
+#sky{position:fixed;inset:0;z-index:0}
+.overlay{position:relative;z-index:2;display:grid;place-items:center;min-height:100dvh;padding:16px}
+.hero h1{font-family:ui-rounded,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;font-weight:700;letter-spacing:.4px;margin:.25rem 0;text-shadow:var(--glow)}
+.hero .subtitle{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;font-weight:400;opacity:.95;margin:.25rem 0 1rem}
+.card{max-width:720px;width:min(94vw,720px);background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);padding:16px;border-radius:16px;box-shadow:0 12px 50px rgba(0,0,0,.45)}
+.ask{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;font-size:clamp(17px,2.8vw,20px);line-height:1.7;margin:0 0 10px}
+.coffee{filter:drop-shadow(0 0 10px rgba(255,255,255,.28))}
+.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+.util-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 0}
+.btn{border:none;border-radius:12px;padding:10px 16px;font-weight:800;letter-spacing:.2px;cursor:pointer}
+.btn.primary{background:linear-gradient(180deg,var(--nebulaA),#5a3fff);color:#0b0f1e;box-shadow:var(--glow)}
+.btn.ghost{background:transparent;color:var(--silver);border:1px solid rgba(255,255,255,.35)}
+.btn.soft{background:linear-gradient(180deg,#ffe3f5,#e3f7ff);color:#1a1f35}
+.btn:active{transform:translateY(1px)}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:var(--soft);border-radius:999px;padding:8px 12px;cursor:pointer}
+.planner{margin-top:12px;max-width:700px;width:min(94vw,700px);background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14);backdrop-filter: blur(10px);padding:12px;border-radius:14px}
+.planner.hidden{display:none}
+.planner h2{margin:0 0 8px;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;font-weight:800;letter-spacing:.2px;text-shadow:var(--glow)}
+.fields{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fields label{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:8px 10px;border-radius:10px}
+.fields input{background:transparent;border:none;color:var(--silver);outline:none}
+.plan-msg{margin-top:6px;opacity:.96}
+.sig{opacity:.85;margin-top:8px}
+#surfer{position:fixed;bottom:6vh;left:6vw;width:min(46vw,420px);opacity:.96;filter:drop-shadow(0 0 14px rgba(200,220,255,.35));z-index:1;animation:float 8s ease-in-out infinite}
+@keyframes float{0%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(-1deg)}100%{transform:translateY(0) rotate(-3deg)}}
+.heart{position:fixed;pointer-events:none;color:#ff9ad3;font-size:18px;text-shadow:0 0 10px rgba(255,155,215,.6)}
+button:focus-visible{outline:2px solid var(--aurora);outline-offset:2px}
+
+</style>
+</head>
+<body>
+<canvas id='sky' aria-hidden='true'></canvas>
+<main class='overlay'>
+  <header class='hero'>
+    <h1>For Philakahle</h1>
+    <p class='subtitle'>Across galaxies… just one cup together?</p>
+  </header>
+
+  <section class='card'>
+    <p class='ask'>Philakahle, would you have a coffee with me? <span class='coffee'>☕</span>✨</p>
+    <div class='cta-row'>
+      <button id='yesBtn' class='btn primary'>Yes</button>
+      <button id='maybeBtn' class='btn ghost'>Maybe</button>
+      <button id='talkBtn' class='btn soft'>Let's talk</button>
+    </div>
+    <div class='util-row'>
+      <button id='trailBtn' class='chip'>Trails: On</button>
+      <button id='screenshotBtn' class='chip'>Save Postcard</button>
+    </div>
+  </section>
+
+  <section id='planner' class='planner hidden' aria-hidden='true'>
+    <h2>Pick our coffee moment</h2>
+    <div class='fields'>
+      <label>Day <input type='date' id='dateInput'/></label>
+      <label>Time <input type='time' id='timeInput'/></label>
+      <label>Place <input type='text' id='placeInput' placeholder='Your favorite café'/></label>
+    </div>
+    <div class='cta-row'>
+      <button id='confirmPlan' class='btn primary'>Confirm</button>
+      <button id='closePlan' class='btn ghost'>Close</button>
+    </div>
+    <p id='planMsg' class='plan-msg' role='status'></p>
+  </section>
+
+  <footer class='sig'>— Siyethemba</footer>
+</main>
+<div id='surferWrap' style='position:fixed;left:0;top:0;pointer-events:none;'>
+  <div id='surferHolder' style='position:fixed;bottom:6vh;left:6vw;width:min(46vw,420px);z-index:1'>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'>
+  <defs>
+    <linearGradient id='silver' x1='0' x2='1'>
+      <stop offset='0%' stop-color='#eef3ff'/>
+      <stop offset='50%' stop-color='#d9e2ff'/>
+      <stop offset='100%' stop-color='#c4d1ff'/>
+    </linearGradient>
+  </defs>
+  <rect width='100%' height='100%' fill='none'/>
+  <ellipse cx='420' cy='500' rx='240' ry='42' fill='url(#silver)' opacity='0.95'/>
+  <path d='M420 210c40 0 72 22 86 58 9 24 8 61-10 78-17 16-44 16-56 36-8 13-4 31-4 31l-40-14c-10-4-20-12-24-22-6-17 8-36 2-53-8-23-38-30-44-54-8-31 26-60 90-60z' fill='url(#silver)'/>
+  <circle cx='492' cy='190' r='28' fill='url(#silver)'/>
+  <path d='M440 380c26 10 54 16 74 6 12-6 18-22 16-36l48 16c-2 18-12 38-30 48-36 20-98 4-134-6l26-28z' fill='url(#silver)'/>
+  <path d='M240 520c130-42 260-42 390 0' stroke='#eef3ff' stroke-width='3' fill='none' opacity='0.75'/>
+  <path d='M300 540c90-28 180-28 270 0' stroke='#dfe7ff' stroke-width='2' fill='none' opacity='0.55'/>
+</svg>
+</div>
+</div>
+<script>
+
+(function(){
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  let w, h, dpr, stars=[], comets=[], trails=true;
+
+  function fit(){
+    const vw = Math.max(document.documentElement.clientWidth, window.innerWidth||0);
+    const vh = Math.max(document.documentElement.clientHeight, window.innerHeight||0);
+    dpr = Math.min(2, window.devicePixelRatio||1);
+    w = canvas.width = Math.floor(vw * dpr);
+    h = canvas.height = Math.floor(vh * dpr);
+    canvas.style.width = vw + 'px';
+    canvas.style.height = vh + 'px';
+    makeStars();
+  }
+
+  function rnd(a,b){ return Math.random()*(b-a)+a }
+
+  function makeStars(){
+    const count = Math.floor((w*h)/12000);
+    stars = new Array(count).fill(0).map(()=>({x:rnd(0,w), y:rnd(0,h), z:rnd(.35,1.2), tw:rnd(0,Math.PI*2)}));
+  }
+
+  function addComet(x,y){
+    const speed = rnd(3.5,7)*dpr, angle = rnd(-Math.PI*.15, Math.PI*.15);
+    comets.push({x:x*dpr, y:y*dpr, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed, life:1});
+  }
+
+  function tick(t){
+    if(!trails){ ctx.clearRect(0,0,w,h); }
+    else { ctx.fillStyle='rgba(6,9,20,0.22)'; ctx.fillRect(0,0,w,h); }
+
+    for(const s of stars){
+      const size = (0.7 + Math.sin(s.tw + t*0.0022)*0.33) * s.z;
+      ctx.fillStyle = `rgba(215,230,255,${0.78*s.z})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, size, 0, Math.PI*2); ctx.fill();
+      s.x += 0.04 * s.z * dpr; if(s.x>w+2){ s.x=-2; s.y=rnd(0,h); }
+    }
+
+    for(const c of comets){
+      ctx.strokeStyle = `rgba(180,210,255,${c.life})`; ctx.lineWidth = 2*dpr; ctx.beginPath();
+      ctx.moveTo(c.x, c.y); ctx.lineTo(c.x - c.vx*3, c.y - c.vy*3); ctx.stroke();
+      c.x += c.vx; c.y += c.vy; c.life *= .968;
+    }
+    comets = comets.filter(c=>c.life>.06);
+
+    requestAnimationFrame(tick);
+  }
+
+  // Touch-friendly
+  window.addEventListener('resize', fit, {passive:true});
+  window.addEventListener('orientationchange', fit, {passive:true});
+  window.addEventListener('pointerdown', e=> addComet(e.clientX, e.clientY), {passive:true});
+  window.addEventListener('touchstart', e=>{ const t=e.touches[0]; if(t) addComet(t.clientX, t.clientY); }, {passive:true});
+
+  // UI
+  const yesBtn = document.getElementById('yesBtn');
+  const maybeBtn = document.getElementById('maybeBtn');
+  const talkBtn = document.getElementById('talkBtn');
+  const trailBtn = document.getElementById('trailBtn');
+  const screenshotBtn = document.getElementById('screenshotBtn');
+  const planner = document.getElementById('planner');
+  const planMsg = document.getElementById('planMsg');
+  const confirmPlan = document.getElementById('confirmPlan');
+  const closePlan = document.getElementById('closePlan');
+
+  function burstHearts(x,y, n=18){
+    for(let i=0;i<n;i++){
+      const span = document.createElement('span');
+      span.className = 'heart'; span.textContent = '❤';
+      document.body.appendChild(span);
+      const size = Math.random()*12+14; span.style.fontSize = size+'px';
+      const startX = x + (Math.random()*30-15); const startY = y + (Math.random()*30-15);
+      span.style.left = startX+'px'; span.style.top = startY+'px';
+      const dx = (Math.random()*2-1)*80; const dy = -Math.random()*140-40; const rot = (Math.random()*40-20);
+      span.animate([
+        { transform:`translate(0,0) rotate(0deg)`, opacity:1 },
+        { transform:`translate(${dx}px, ${dy}px) rotate(${rot}deg)`, opacity:0 }
+      ], { duration: 1400+Math.random()*600, easing:'ease-out' }).onfinish = ()=> span.remove();
+    }
+  }
+
+  function showPlanner(){ planner.classList.remove('hidden'); planner.setAttribute('aria-hidden','false'); }
+  function hidePlanner(){ planner.classList.add('hidden'); planner.setAttribute('aria-hidden','true'); planMsg.textContent=''; }
+
+  yesBtn.addEventListener('click', (e)=>{ burstHearts(e.clientX||innerWidth/2, e.clientY||innerHeight/2, 24); showPlanner(); });
+  maybeBtn.addEventListener('click', ()=>{ for(let i=0;i<6;i++){ addComet(Math.random()*innerWidth, Math.random()*innerHeight); } });
+  talkBtn.addEventListener('click', showPlanner);
+
+  trailBtn.addEventListener('click', ()=>{ trails=!trails; trailBtn.textContent = `Trails: ${trails?'On':'Off'}`; });
+
+  window.html2canvas = window.html2canvas || (async function(node, opts={}){ const c=document.querySelector('canvas'); return c||document.createElement('canvas'); });
+  screenshotBtn.addEventListener('click', async ()=>{
+    try{
+      const shot = await window.html2canvas(document.body, {backgroundColor:'#060914'});
+      const a = document.createElement('a'); a.rel='noopener';
+      a.download = 'philakahle-cosmic-invite.png'; a.href = shot.toDataURL('image/png'); a.click();
+    }catch(err){ alert('If Save doesn\'t work, take a normal screenshot.'); }
+  });
+
+  confirmPlan.addEventListener('click', ()=>{
+    const d = (document.getElementById('dateInput').value||'sometime soon');
+    const t = (document.getElementById('timeInput').value||'');
+    const p = (document.getElementById('placeInput').value||'your favorite café');
+    planMsg.textContent = `Perfect! See you ${d}${t?(' at '+t):''} at ${p}.`;
+    burstHearts(innerWidth/2, innerHeight/2, 28);
+  });
+
+  closePlan.addEventListener('click', hidePlanner);
+
+  fit(); requestAnimationFrame(tick);
+})();
+
+</script>
+</body></html>
